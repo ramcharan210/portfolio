@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Froles';
+  src: url('https://fontria.com/fonts/serif/froles.otf') format('opentype');
+  font-display: swap;
+}
+
+@theme {
+  --color-ocean: #0B2A3D;
+  --color-box: #1E7EA0;
+  --color-ice: #E6F8FF;
+  --color-cyan: #08B9D4;
+  --font-title: 'Italiana', serif;
+  --font-hero: 'Montserrat', sans-serif;
+  --font-copy: 'Lato', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-head: 'Quicksand', sans-serif;
+  --font-brand: 'Froles', Georgia, serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { @apply bg-ocean font-body text-white; }
+a:focus-visible, button:focus-visible { outline: 0.15em solid var(--color-ice); outline-offset: 0.25em; }
+
+.reveal { opacity: 0; transform: translateY(0.875rem); transition: opacity .55s, transform .55s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  * { transition: none !important; }
+}
